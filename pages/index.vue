@@ -270,6 +270,30 @@ const tools = [
     desc: '支持 MD5/SHA-1/SHA-256/SHA-512，文本实时计算，文件拖拽上传',
     path: '/tools/hash-calculator',
   },
+  {
+    icon: '⚖️',
+    name: 'WCAG 对比度检查器',
+    desc: '输入前景/背景色，实时计算对比度比值，检查 WCAG 2.1 AA/AAA 合规性',
+    path: '/tools/wcag-contrast',
+  },
+  {
+    icon: '🎨',
+    name: '图片取色与主色提取',
+    desc: '上传图片自动提取主色调生成调色板，点击任意位置取色（HEX/RGB/HSL）',
+    path: '/tools/image-color-extractor',
+  },
+  {
+    icon: '🧮',
+    name: 'JSONPath 查询测试器',
+    desc: '输入JSON数据和JSONPath表达式，实时匹配高亮结果，支持语法参考和预设示例',
+    path: '/tools/jsonpath-tester',
+  },
+  {
+    icon: '🧾',
+    name: '智能账单分摊助手',
+    desc: '聚餐后实时计算每个人应付金额，支持多项目分账、小费比例调整、自动汇总',
+    path: '/tools/bill-splitter',
+  },
 ]
 </script>
 

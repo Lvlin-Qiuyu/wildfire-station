@@ -67,7 +67,11 @@ wildfire-station/
        ├── excel-visualizer.vue   # Excel 数据可视化
        ├── bmi-calculator.vue     # BMI 与健康指标计算器
        ├── paper-size.vue         # 纸张尺寸对比工具
-       └── hash-calculator.vue    # 哈希计算器
+       ├── hash-calculator.vue    # 哈希计算器
+       ├── wcag-contrast.vue     # WCAG 对比度检查器
+       ├── image-color-extractor.vue  # 图片取色与主色提取器
+       ├── jsonpath-tester.vue    # JSONPath 查询测试器
+       └── bill-splitter.vue      # 智能账单分摊助手
 ├── layouts/
 │   └── default.vue                # 默认布局
 ├── app.vue                        # 根组件
@@ -121,6 +125,10 @@ wildfire-station/
 | BMI 与健康指标计算器 | `/tools/bmi-calculator` | 身高/体重/年龄/性别输入，BMI值+分类、理想体重范围、BMR基础代谢率（Mifflin-St Jeor公式）、5档TDEE每日热量，Canvas仪表盘可视化，滑块交互 |
 | 纸张尺寸对比工具 | `/tools/paper-size` | ISO 216标准A/B/C系列（A0-A10/B0-B10/C0-C10），Canvas按真实比例绘制对比、缩放查看、可调DPI像素尺寸、mm/inch切换、完整参考表 |
 | 哈希计算器 | `/tools/hash-calculator` | 支持MD5（纯JS实现）/SHA-1/SHA-256/SHA-512（Web Crypto API），文本模式实时计算、文件模式拖拽上传，算法全选/反选，一键复制 |
+| WCAG 对比度检查器 | `/tools/wcag-contrast` | 前景/背景色选择器（color picker + HEX输入），W3C相对亮度算法实时计算对比度比值，WCAG 2.1 AA/AAA四级合规性检查（正常文本/大文本），实际颜色文本预览，一键交换前景/背景色 |
+| 图片取色与主色提取器 | `/tools/image-color-extractor` | 拖拽/点击上传图片，Canvas像素读取+中位切割量化算法自动提取6个主色调生成调色板，点击图片任意位置取色显示HEX/RGB/HSL，图片尺寸/文件大小信息，调色板一键复制 |
+| JSONPath 查询测试器 | `/tools/jsonpath-tester` | JSON数据输入区+JSONPath表达式输入，jsonpath-plus CDN库实时查询，结果语法高亮（字符串/数字/布尔值着色），可折叠语法参考面板，5个预设示例（书店/用户/嵌套/递归/切片），JSON格式化按钮 |
+| 智能账单分摊助手 | `/tools/bill-splitter` | 动态人员管理+多项目账单+勾选消费人员自动均摊+小费按消费占比分配+预设小费比例+分摊汇总+明细折叠表格+复制结果文本发群聊+一键重置 |
 
 ## GitHub Actions 部署
 
