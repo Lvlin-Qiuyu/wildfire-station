@@ -2,26 +2,29 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-05-01',
   devtools: { enabled: false },
+  ssr: true,
 
   app: {
     baseURL: '/wildfire-station/',
     head: {
-      title: '野火小站 - 在线工具箱',
+      htmlAttrs: { lang: 'zh-CN' },
+      title: '野火小站',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: '野火小站 - 简洁实用的在线工具集合' },
+        { name: 'description', content: '野火小站 —— 一个好用的在线工具箱。' },
+        { name: 'theme-color', content: '#12100e' },
       ],
-      link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-      ],
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     },
   },
+
+  css: ['~/assets/css/main.css'],
 
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/'],
+      routes: ['/', '/blog', '/contact'],
     },
   },
 })

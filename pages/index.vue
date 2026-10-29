@@ -1,426 +1,402 @@
 <template>
-  <div class="home">
+  <div class="page">
+    <!-- Hero -->
     <section class="hero">
-      <h1>🔥 野火小站</h1>
-      <p>简洁实用的在线工具集合</p>
+      <div class="hero-text">
+        <p class="eyebrow">WILDFIRE STATION</p>
+        <h1 class="hero-title">星星之火，可以燎原</h1>
+        <p class="hero-desc">一个干净、好用、不打扰的在线工具箱。全部在浏览器本地运行，数据不上传。</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <b>{{ onlineCount }}</b>
+          <span>个工具已上线</span>
+        </div>
+        <div class="stat">
+          <b>{{ tools.length }}</b>
+          <span>个工具规划中</span>
+        </div>
+      </div>
     </section>
 
-    <section class="tools-grid">
-      <NuxtLink
-        v-for="tool in tools"
-        :key="tool.path"
-        :to="tool.path"
-        class="tool-card"
-      >
-        <span class="tool-icon">{{ tool.icon }}</span>
-        <h3 class="tool-name">{{ tool.name }}</h3>
-        <p class="tool-desc">{{ tool.desc }}</p>
-      </NuxtLink>
+    <!-- 分类筛选 -->
+    <div class="filters">
+      <button class="chip" :class="{ on: activeCat === '全部' }" @click="activeCat = '全部'">全部</button>
+      <button
+        v-for="c in categories"
+        :key="c.key"
+        class="chip"
+        :class="{ on: activeCat === c.key }"
+        @click="activeCat = c.key"
+      >{{ c.icon }} {{ c.key }}</button>
+    </div>
+
+    <!-- 工具箱 -->
+    <section v-for="group in visibleGroups" :key="group.key" class="group">
+      <div class="group-head">
+        <h2>{{ group.icon }} {{ group.key }}</h2>
+        <span class="group-count">{{ group.items.length }}</span>
+      </div>
+
+      <div class="tool-grid">
+        <component
+          :is="t.to ? 'NuxtLink' : 'button'"
+          v-for="t in group.items"
+          :key="t.id"
+          :to="t.to"
+          class="tool"
+          :class="{ 'is-coming': t.coming, 'is-hot': t.hot }"
+          @click="t.coming && openSoon(t)"
+        >
+          <div class="tool-top">
+            <span class="tool-icon">{{ t.icon }}</span>
+            <span v-if="t.hot" class="badge badge-hot">NEW</span>
+            <span v-else-if="t.coming" class="badge">规划中</span>
+          </div>
+          <h3 class="tool-name">{{ t.name }}</h3>
+          <p class="tool-desc">{{ t.desc }}</p>
+          <span class="tool-go" :class="{ off: t.coming }">{{ t.coming ? '敬请期待' : '打开 →' }}</span>
+        </component>
+      </div>
     </section>
+
+    <p v-if="!visibleGroups.length" class="empty">这个分类下暂时没有工具 🤔</p>
+
+    <transition name="toast">
+      <div v-if="toast" class="toast">{{ toast }}</div>
+    </transition>
   </div>
 </template>
 
-<script setup>
-useHead({ title: '野火小站 - 在线工具箱' })
+<script setup lang="ts">
+import { tools, categories, type ToolCategory } from '~/data/tools'
 
-const tools = [
-  {
-    icon: '🔐',
-    name: 'AES-256加密解密',
-    desc: '使用AES-256算法保护隐私数据，支持文本和文件加密',
-    path: '/tools/aes256-text-encryptor',
-  },
-  {
-    icon: '🎓',
-    name: '智能学习追踪器',
-    desc: '番茄钟+间隔重复+记忆曲线的AI辅助学习工具',
-    path: '/tools/smart-learning-tracker',
-  },
-  {
-    icon: '🧮',
-    name: '生活计算器套件',
-    desc: '房贷BMI个税汇率换算一站式解决方案',
-    path: '/tools/life-calculator-suite',
-  },
-  {
-    icon: '🔤',
-    name: 'Base64 编解码',
-    desc: '文本与 Base64 互相转换，支持实时编解码',
-    path: '/tools/base64',
-  },
-  {
-    icon: '📱',
-    name: '二维码工具',
-    desc: '生成二维码图片，上传图片解码识别内容',
-    path: '/tools/qrcode',
-  },
-  {
-    icon: '📋',
-    name: '文本比对',
-    desc: '对比两段文本差异，类似代码 Diff 效果',
-    path: '/tools/text-diff',
-  },
-  {
-    icon: '🔢',
-    name: '进制转换器',
-    desc: '支持二/八/十/十六进制和 Base64 互转，自动识别前缀',
-    path: '/tools/radix',
-  },
-  {
-    icon: '🎨',
-    name: 'CSS 渐变生成器',
-    desc: '可视化创建线性/径向/锥形渐变，实时预览，一键复制代码',
-    path: '/tools/css-gradient',
-  },
-  {
-    icon: '⏰',
-    name: 'Cron 表达式可视化',
-    desc: '解析 Cron 表达式，人类可读描述，预览接下来执行时间',
-    path: '/tools/cron',
-  },
-  {
-    icon: '🔗',
-    name: '外部收藏',
-    desc: '好用的工具、资讯站点、Skill 等资源归档',
-    path: '/tools/bookmarks',
-  },
-  {
-    icon: '📏',
-    name: '屏幕尺寸对比',
-    desc: '输入多个设备尺寸，按真实比例绘制对比图，一目了然',
-    path: '/tools/screen-size',
-  },
-  {
-    icon: '📖',
-    name: '中文文本排版',
-    desc: '一键修正标点、中英文间距、段首缩进，让排版整齐美观',
-    path: '/tools/text-formatter',
-  },
-  {
-    icon: '🎓',
-    name: '番茄钟计时器',
-    desc: '25分钟专注 + 5分钟休息，圆形进度条，本地存储记录',
-    path: '/tools/pomodoro',
-  },
-  {
-    icon: '🎵',
-    name: '音频剪辑',
-    desc: '上传音频，可视化波形，精确裁剪区间并导出 WAV/WebM',
-    path: '/tools/audio-trimmer',
-  },
-  {
-    icon: '🌐',
-    name: 'IP 信息查询',
-    desc: '输入IP或自动检测，查看归属地/ISP/时区等详细信息',
-    path: '/tools/ip-lookup',
-  },
-  {
-    icon: '📊',
-    name: '图表生成器',
-    desc: '粘贴数据，一键生成柱状图/折线图/饼图，支持导出PNG',
-    path: '/tools/chart-generator',
-  },
-  {
-    icon: '🎓',
-    name: '抽认卡学习器',
-    desc: '创建卡片+间隔重复算法，高效记忆和复习',
-    path: '/tools/flashcard',
-  },
-  {
-    icon: '🔍',
-    name: '正则表达式测试器',
-    desc: '实时匹配高亮+常用模板+匹配分组信息，JS正则可视化',
-    path: '/tools/regex-tester',
-  },
-  {
-    icon: '📋',
-    name: 'JSON 对比',
-    desc: '双面板结构化Diff+类型高亮+路径导航+忽略数组顺序',
-    path: '/tools/json-diff',
-  },
-  {
-    icon: '〰️',
-    name: 'CSS 缓动曲线',
-    desc: '拖拽控制点+预设曲线库+动画预览球，一键复制 cubic-bezier',
-    path: '/tools/css-easing',
-  },
-  {
-    icon: '🖼️',
-    name: '图片格式转换',
-    desc: 'PNG/JPG/WebP互转，批量处理，质量可调，对比预览',
-    path: '/tools/image-converter',
-  },
-  {
-    icon: '🔗',
-    name: 'URL 编解码',
-    desc: '实时编解码+完整/安全模式+常用场景模板，一键复制',
-    path: '/tools/url-encoder',
-  },
-  {
-    icon: '📊',
-    name: 'Markdown 表格',
-    desc: '可视化网格编辑器+实时MD预览+对齐设置+一键复制',
-    path: '/tools/md-table',
-  },
-  {
-    icon: '💧',
-    name: '图片水印',
-    desc: '拖拽上传，文字水印/平铺模式，透明度/角度/位置可调，导出PNG/JPG',
-    path: '/tools/watermark',
-  },
-  {
-    icon: '📐',
-    name: 'JSON Schema 生成',
-    desc: '粘贴JSON自动推断Draft-07 Schema，递归类型分析，一键复制',
-    path: '/tools/json-schema',
-  },
-  {
-    icon: '✏️',
-    name: 'SVG 图标生成器',
-    desc: '32个预设图标，颜色/大小/描边可调，实时预览+复制SVG代码',
-    path: '/tools/svg-icons',
-  },
-  {
-    icon: '🌈',
-    name: 'CSS 渐变文字动画',
-    desc: '多色渐变+流动/闪烁/脉冲动画，实时预览，一键复制CSS代码',
-    path: '/tools/css-text-gradient',
-  },
-  {
-    icon: '🔬',
-    name: '正则可视化调试',
-    desc: '结构分块着色+匹配高亮+捕获组，比普通测试器更直观',
-    path: '/tools/regex-visualizer',
-  },
-  {
-    icon: '🔢',
-    name: 'IEEE 754 转换器',
-    desc: '浮点数↔32/64位IEEE 754，色块显示符号/指数/尾数',
-    path: '/tools/ieee754',
-  },
-  {
-    icon: '🏥',
-    name: '网站健康检查',
-    desc: '检测HTTP状态码/响应时间/Content-Type，一目了然',
-    path: '/tools/health-check',
-  },
-  {
-    icon: '📝',
-    name: '社交文案助手',
-    desc: '字数统计+Emoji分析+Hashtag建议+多平台字数限制检查',
-    path: '/tools/social-copywriter',
-  },
-  {
-    icon: '🎰',
-    name: '多功能生成器',
-    desc: '密码生成/UUID生成/中文假文，支持批量，一键复制',
-    path: '/tools/generator-suite',
-  },
-  {
-    icon: '🎨',
-    name: '智能色彩搭配',
-    desc: '输入主色自动生成互补/类比/三色/分裂互补配色方案',
-    path: '/tools/color-palette',
-  },
-  {
-    icon: '⏱️',
-    name: '智能时间工具箱',
-    desc: '时间差/倒计时/时区转换/时间戳转换，四大功能合一',
-    path: '/tools/time-toolkit',
-  },
-  {
-    icon: '🔐',
-    name: 'JWT 调试工具',
-    desc: '可视化Header/Payload/Signature三段结构，自动解码校验过期',
-    path: '/tools/jwt-debugger',
-  },
-  {
-    icon: '🔄',
-    name: '万能编码转换',
-    desc: 'Hex/Octal/Binary/Unicode/HTML实体/URL/Base64等10种编码互转',
-    path: '/tools/encoding-converter',
-  },
-  {
-    icon: '📦',
-    name: '图片压缩',
-    desc: '拖拽上传，质量可调，前后对比，显示压缩率和文件大小变化',
-    path: '/tools/image-compressor',
-  },
-  {
-    icon: '📋',
-    name: 'JSON 格式化校验',
-    desc: '自动格式化+语法高亮+错误定位+树形折叠+压缩单行',
-    path: '/tools/json-formatter',
-  },
-  {
-    icon: '📖',
-    name: 'Markdown 实时预览',
-    desc: '左栏输入右栏渲染，支持标题/代码/表格/列表等常见语法',
-    path: '/tools/markdown-preview',
-  },
-  {
-    icon: '📕',
-    name: '小说排版助手',
-    desc: '智能分段+标点修正+繁简转换+段落缩进，专为中文小说优化',
-    path: '/tools/novel-typesetter',
-  },
-  {
-    icon: '📈',
-    name: 'Excel 数据可视化',
-    desc: '上传CSV/Excel，自动识别数据，一键生成柱状图/折线图/饼图',
-    path: '/tools/excel-visualizer',
-  },
-  {
-    icon: '⚖️',
-    name: 'BMI 与健康指标计算器',
-    desc: '身高体重计算 BMI、基础代谢率、每日所需热量，彩色仪表盘可视化',
-    path: '/tools/bmi-calculator',
-  },
-  {
-    icon: '📄',
-    name: '纸张尺寸对比工具',
-    desc: 'ISO 216 标准 A/B/C 系列，按真实比例 Canvas 对比，可调 DPI 像素尺寸',
-    path: '/tools/paper-size',
-  },
-  {
-    icon: '🔐',
-    name: '哈希计算器',
-    desc: '支持 MD5/SHA-1/SHA-256/SHA-512，文本实时计算，文件拖拽上传',
-    path: '/tools/hash-calculator',
-  },
-  {
-    icon: '⚖️',
-    name: 'WCAG 对比度检查器',
-    desc: '输入前景/背景色，实时计算对比度比值，检查 WCAG 2.1 AA/AAA 合规性',
-    path: '/tools/wcag-contrast',
-  },
-  {
-    icon: '🎨',
-    name: '图片取色与主色提取',
-    desc: '上传图片自动提取主色调生成调色板，点击任意位置取色（HEX/RGB/HSL）',
-    path: '/tools/image-color-extractor',
-  },
-  {
-    icon: '🧮',
-    name: 'JSONPath 查询测试器',
-    desc: '输入JSON数据和JSONPath表达式，实时匹配高亮结果，支持语法参考和预设示例',
-    path: '/tools/jsonpath-tester',
-  },
-  {
-    icon: '🔤',
-    name: 'Unicode字符查询工具',
-    desc: '查询字符的Unicode信息、编码、类别等详细信息，支持字符和代码点输入',
-    path: '/tools/unicode-lookup',
-  },
-  {
-    icon: '📝',
-    name: '自然语言处理器',
-    desc: '文本分析工具：词频统计、关键词提取、情感分析、可读性评分',
-    path: '/tools/text-analyzer',
-  },
-  {
-    icon: '🧾',
-    name: '智能账单分摊助手',
-    desc: '聚餐后实时计算每个人应付金额，支持多项目分账、小费比例调整、自动汇总',
-    path: '/tools/bill-splitter',
-  },
-  {
-    icon: '🔲',
-    name: 'CSS 阴影边框生成器',
-    desc: '调节阴影/边框/圆角参数，实时预览，多种预设，一键复制CSS代码',
-    path: '/tools/css-shadow-border-generator',
-  },
-  {
-    icon: '🎵',
-    name: '音频信息分析器',
-    desc: '上传音频文件，显示比特率、时长、声道、编码格式等详细信息，频谱与波形可视化',
-    path: '/tools/audio-info-analyzer',
-  },
-  {
-    icon: '📏',
-    name: '生活物品尺寸对比器',
-    desc: '手机/电脑/电视/纸张/家具等物品的可视化尺寸对比，自动分析比例关系和容纳建议',
-    path: '/tools/size-comparator',
-  },
-  {
-    icon: '📱',
-    name: '多平台素材尺寸适配器',
-    desc: '上传一张图，一键生成微信/抖音/小红书/X/Instagram等主流平台适配尺寸，批量下载',
-    path: '/tools/multi-platform-size-adaptor',
-  },
-]
+useHead({ title: '工具 - 野火小站' })
+
+const activeCat = ref<'全部' | ToolCategory>('全部')
+const toast = ref('')
+let toastTimer: ReturnType<typeof setTimeout> | undefined
+
+const onlineCount = computed(() => tools.filter((t) => !t.coming).length)
+
+const visibleGroups = computed(() => {
+  const list = categories.map((c) => ({
+    ...c,
+    items: tools.filter((t) => t.category === c.key),
+  }))
+  return activeCat.value === '全部' ? list : list.filter((g) => g.key === activeCat.value)
+})
+
+function openSoon(t: { name: string }) {
+  toast.value = `「${t.name}」还在打磨中，敬请期待`
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => (toast.value = ''), 2000)
+}
 </script>
 
 <style scoped>
-.home {
-  padding-top: 1rem;
-}
-
 .hero {
-  text-align: center;
-  margin-bottom: 3rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 28px 0 40px;
+  border-bottom: 1px solid var(--line);
 }
 
-.hero h1 {
-  font-size: 2.2rem;
-  margin-bottom: 0.5rem;
-  background: linear-gradient(135deg, #22c55e, #10b981);
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: 2px;
+  font-family: var(--serif);
+  font-weight: 700;
+  background: linear-gradient(100deg, #fff 20%, #ffb37a 90%);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.hero p {
-  color: #666;
-  font-size: 1.1rem;
+.hero-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  max-width: 520px;
 }
 
-.tools-grid {
+.hero-stats {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  min-width: 108px;
+}
+
+.stat b {
+  display: block;
+  font-size: 22px;
+  color: var(--accent-soft);
+  line-height: 1.2;
+}
+
+.stat span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 24px 0 8px;
+}
+
+.chip {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 7px 15px;
+  font-size: 13px;
+  transition: all 0.16s;
+}
+
+.chip:hover {
+  color: var(--text);
+  border-color: #4a423a;
+}
+
+.chip.on {
+  background: var(--accent-dim);
+  border-color: rgba(255, 106, 43, 0.5);
+  color: var(--accent-soft);
+  font-weight: 600;
+}
+
+.group {
+  margin-top: 34px;
+}
+
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.group-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #d8cfc4;
+}
+
+.group-count {
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.tool-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  gap: 12px;
 }
 
-.tool-card {
-  background: white;
-  border-radius: 12px;
-  padding: 2rem;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-  transition: transform 0.2s, box-shadow 0.2s;
-  cursor: pointer;
-  border: 1px solid transparent;
+.tool {
+  /* 工具箱格子质感 */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  padding: 18px 18px 16px;
+  background: linear-gradient(180deg, var(--panel) 0%, var(--bg-soft) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 6px 18px rgba(0, 0, 0, 0.22);
+  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+  overflow: hidden;
 }
 
-.tool-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-  border-color: #10b981;
+.tool::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(220px 90px at 50% 120%, rgba(255, 106, 43, 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.22s;
+  pointer-events: none;
+}
+
+.tool:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 106, 43, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 28px rgba(0, 0, 0, 0.34);
+}
+
+.tool:hover::after {
+  opacity: 1;
+}
+
+.tool.is-hot {
+  border-color: rgba(255, 106, 43, 0.4);
+}
+
+.tool.is-coming {
+  opacity: 0.62;
+}
+
+.tool.is-coming:hover {
+  transform: none;
+  border-color: var(--line);
+}
+
+.tool-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 12px;
 }
 
 .tool-icon {
-  font-size: 2.5rem;
-  display: block;
-  margin-bottom: 1rem;
+  font-size: 24px;
+  line-height: 1;
+  filter: saturate(1.1);
+}
+
+.badge {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.badge-hot {
+  color: #1a1206;
+  border: 0;
+  background: linear-gradient(90deg, var(--accent), #ffa14f);
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 .tool-name {
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
-  color: #2c3e50;
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
 }
 
 .tool-desc {
-  color: #888;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  flex: 1;
 }
 
-@media (max-width: 640px) {
-  .hero h1 {
-    font-size: 1.8rem;
+.tool-go {
+  font-size: 12.5px;
+  color: var(--accent-soft);
+  font-weight: 600;
+}
+
+.tool-go.off {
+  color: #6b625a;
+  font-weight: 400;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 60px 0;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  background: #2c261f;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  z-index: 100;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateX(-50%) translateY(8px);
+}
+
+@media (max-width: 820px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 14px 0 28px;
   }
-  .tools-grid {
-    grid-template-columns: 1fr;
+  .hero-title {
+    font-size: 30px;
+  }
+  .hero-stats {
+    width: 100%;
+  }
+  .stat {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .tool-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .tool {
+    padding: 14px 13px 13px;
+  }
+  .tool-icon {
+    font-size: 20px;
+  }
+  .tool-name {
+    font-size: 14px;
+  }
+  .tool-desc {
+    font-size: 11.5px;
+    margin-bottom: 10px;
   }
 }
 </style>
