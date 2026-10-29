@@ -15,7 +15,10 @@ export default defineNuxtConfig({
         { name: 'description', content: '野火小站 —— 一个好用的在线工具箱。' },
         { name: 'theme-color', content: '#12100e' },
       ],
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+      link: [
+        { rel: 'icon', type: 'image/png', href: '/favicon.png' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
     },
   },
 

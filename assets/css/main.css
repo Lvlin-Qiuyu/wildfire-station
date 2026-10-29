@@ -6,9 +6,9 @@
   --line: #35302a;
   --text: #f2ece4;
   --muted: #9c9186;
-  --accent: #ff6a2b;
-  --accent-soft: #ff8a4d;
-  --accent-dim: rgba(255, 106, 43, 0.14);
+  --accent: #ff7a1a;
+  --accent-soft: #ff9a5c;
+  --accent-dim: rgba(255, 122, 26, 0.14);
   --radius: 14px;
   --font: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
     'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif;
@@ -42,7 +42,7 @@ body::before {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(900px 500px at 8% -10%, rgba(255, 106, 43, 0.16), transparent 65%),
+    radial-gradient(900px 500px at 8% -10%, rgba(255, 140, 40, 0.15), transparent 65%),
     radial-gradient(700px 400px at 100% 0%, rgba(255, 170, 60, 0.07), transparent 60%);
   z-index: 0;
 }

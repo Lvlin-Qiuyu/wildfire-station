@@ -86,11 +86,13 @@ const year = new Date().getFullYear()
 }
 
 .brand-logo {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   object-fit: cover;
   display: block;
+  border: 1px solid rgba(255, 138, 74, 0.35);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(255, 122, 26, 0.18);
 }
 
 .brand-logo--fallback {
