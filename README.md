@@ -41,7 +41,7 @@ pnpm generate     # 产物在 .output/public
 
 ## Logo
 
-把 logo 图片放到 `public/logo.png` 即会自动生效；没有时会显示「野」字占位。
+把 logo 图片放到 `public/logo.png` 即会自动生效（圆形框内完整展示，不裁剪）；没有时会显示「野」字占位。
 
 ## 部署
 

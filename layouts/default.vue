@@ -86,26 +86,28 @@ const year = new Date().getFullYear()
 }
 
 .brand-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  object-fit: cover;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: contain;
   display: block;
-  border: 1px solid rgba(255, 138, 74, 0.35);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(255, 122, 26, 0.18);
+  background: #0d0c0b;
+  border: 1.5px solid rgba(255, 138, 74, 0.45);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 2px 10px rgba(255, 122, 26, 0.22);
 }
 
 .brand-logo--fallback {
+  border-radius: 50%;
   display: grid;
   place-items: center;
   background: linear-gradient(135deg, var(--accent), #ff9d3d);
   color: #1a1206;
   font-weight: 800;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .brand-name {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 1px;
 }
