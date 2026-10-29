@@ -1,7 +1,19 @@
 // 小红书语录卡片：Canvas 绘制 → 导出 PNG
 // 逻辑全部在浏览器本地完成，不上传任何内容
 
-export type ThemeKey = 'ink' | 'kraft' | 'night' | 'sakura' | 'forest' | 'ocean'
+export type ThemeKey =
+  | 'ink'
+  | 'kraft'
+  | 'night'
+  | 'sakura'
+  | 'forest'
+  | 'ocean'
+  | 'ember'
+  | 'gold'
+  | 'bamboo'
+  | 'dusk'
+  | 'retro'
+  | 'pure'
 
 export interface Theme {
   key: ThemeKey
@@ -80,6 +92,66 @@ export const themes: Theme[] = [
     line: '#c2d6e3',
     quote: '#7fa6bf',
     paper: '#fbfdff',
+  },
+  {
+    key: 'ember',
+    name: '暖火',
+    bg: ['#2a1710', '#150a06'],
+    text: '#ffe9d6',
+    muted: '#c49a7d',
+    line: '#5a3423',
+    quote: '#ff7a1a',
+    paper: null,
+  },
+  {
+    key: 'gold',
+    name: '墨金',
+    bg: ['#131313', '#080808'],
+    text: '#f5efdf',
+    muted: '#9c8f6e',
+    line: '#4a4230',
+    quote: '#c9a24b',
+    paper: null,
+  },
+  {
+    key: 'bamboo',
+    name: '青竹',
+    bg: ['#eef3ec', '#dde8dc'],
+    text: '#2f3d2f',
+    muted: '#7f8f7c',
+    line: '#cdd9c9',
+    quote: '#86a37f',
+    paper: '#fcfdfa',
+  },
+  {
+    key: 'dusk',
+    name: '暮紫',
+    bg: ['#efe8f5', '#ded2ec'],
+    text: '#3b2c4a',
+    muted: '#8b7c9e',
+    line: '#d6c8e6',
+    quote: '#a98cc7',
+    paper: '#fcfaff',
+  },
+  {
+    key: 'retro',
+    name: '复古',
+    bg: ['#f0e0c4', '#e2cba3'],
+    text: '#3b2f20',
+    muted: '#8a7450',
+    line: '#cdb287',
+    quote: '#b8672f',
+    paper: '#f7ecd8',
+  },
+  {
+    key: 'pure',
+    name: '极简',
+    bg: ['#ffffff', '#f4f4f4'],
+    text: '#111111',
+    muted: '#9a9a9a',
+    line: '#e2e2e2',
+    quote: '#d0d0d0',
+    paper: null,
   },
 ]
 

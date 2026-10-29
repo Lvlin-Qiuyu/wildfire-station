@@ -275,18 +275,20 @@ textarea {
 
 .themes {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 7px;
 }
 
 .theme {
+  position: relative;
   border: 2px solid transparent;
   border-radius: 9px;
-  height: 44px;
+  height: 46px;
   font-size: 11px;
   font-weight: 600;
   padding: 0;
-  transition: transform 0.15s, border-color 0.15s;
+  letter-spacing: 0.5px;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
 .theme:hover {
