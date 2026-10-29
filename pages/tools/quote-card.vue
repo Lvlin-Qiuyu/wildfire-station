@@ -216,7 +216,7 @@ async function copyImage() {
   align-items: center;
   gap: 6px;
   font-size: 12.5px;
-  color: #cfc5ba;
+  color: var(--text);
   margin-bottom: 7px;
   font-weight: 500;
 }
@@ -224,7 +224,7 @@ async function copyImage() {
 .label em {
   font-style: normal;
   font-size: 10px;
-  color: #1a1206;
+  color: #fff;
   background: var(--accent-soft);
   padding: 1px 6px;
   border-radius: 4px;
@@ -361,7 +361,7 @@ input[type='range'] {
 .btn-primary {
   border: 0;
   background: linear-gradient(100deg, var(--accent), #ff9d3d);
-  color: #1a1206;
+  color: #fff;
   box-shadow: 0 6px 18px rgba(255, 106, 43, 0.28);
 }
 
@@ -377,8 +377,8 @@ input[type='range'] {
 }
 
 .btn-ghost:hover:not(:disabled) {
-  border-color: #4d453d;
-  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--accent-dim);
+  background: var(--accent-dim);
 }
 
 .btn-primary:disabled,
@@ -417,8 +417,8 @@ input[type='range'] {
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--line);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-  background: #000;
+  box-shadow: var(--shadow-hover);
+  background: var(--panel-2);
 }
 
 canvas {
@@ -432,13 +432,13 @@ canvas {
   left: 50%;
   bottom: 40px;
   transform: translateX(-50%);
-  background: #2c261f;
+  background: var(--panel);
   border: 1px solid var(--line);
   padding: 10px 18px;
   border-radius: 999px;
   font-size: 13px;
   z-index: 100;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-hover);
 }
 
 .toast-enter-active,

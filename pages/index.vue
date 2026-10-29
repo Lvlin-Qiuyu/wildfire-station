@@ -119,7 +119,7 @@ function openSoon(t: { name: string }) {
   letter-spacing: 2px;
   font-family: var(--serif);
   font-weight: 700;
-  background: linear-gradient(100deg, #fff 20%, #ffb37a 90%);
+  background: var(--hero-grad);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -177,7 +177,7 @@ function openSoon(t: { name: string }) {
 
 .chip:hover {
   color: var(--text);
-  border-color: #4a423a;
+  border-color: var(--accent-dim);
 }
 
 .chip.on {
@@ -203,7 +203,7 @@ function openSoon(t: { name: string }) {
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.5px;
-  color: #d8cfc4;
+  color: var(--text);
 }
 
 .group-count {
@@ -234,7 +234,7 @@ function openSoon(t: { name: string }) {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   color: var(--text);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 6px 18px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--shadow-card);
   transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
   overflow: hidden;
 }
@@ -243,7 +243,7 @@ function openSoon(t: { name: string }) {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(220px 90px at 50% 120%, rgba(255, 106, 43, 0.16), transparent 70%);
+  background: radial-gradient(220px 90px at 50% 120%, var(--accent-dim), transparent 70%);
   opacity: 0;
   transition: opacity 0.22s;
   pointer-events: none;
@@ -252,7 +252,7 @@ function openSoon(t: { name: string }) {
 .tool:hover {
   transform: translateY(-3px);
   border-color: rgba(255, 106, 43, 0.45);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 28px rgba(0, 0, 0, 0.34);
+  box-shadow: var(--shadow-hover);
 }
 
 .tool:hover::after {
@@ -292,13 +292,13 @@ function openSoon(t: { name: string }) {
   border-radius: 999px;
   color: var(--muted);
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-soft);
 }
 
 .badge-hot {
-  color: #1a1206;
+  color: #fff;
   border: 0;
-  background: linear-gradient(90deg, var(--accent), #ffa14f);
+  background: linear-gradient(90deg, var(--accent), #ff9d3d);
   font-weight: 700;
   letter-spacing: 0.5px;
 }
@@ -325,7 +325,7 @@ function openSoon(t: { name: string }) {
 }
 
 .tool-go.off {
-  color: #6b625a;
+  color: var(--muted);
   font-weight: 400;
 }
 
@@ -340,14 +340,14 @@ function openSoon(t: { name: string }) {
   left: 50%;
   bottom: 40px;
   transform: translateX(-50%);
-  background: #2c261f;
+  background: var(--panel);
   border: 1px solid var(--line);
   color: var(--text);
   padding: 10px 18px;
   border-radius: 999px;
   font-size: 13px;
   z-index: 100;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-hover);
 }
 
 .toast-enter-active,

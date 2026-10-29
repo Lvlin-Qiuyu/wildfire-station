@@ -20,9 +20,26 @@
           >{{ item.label }}</NuxtLink>
         </nav>
 
+        <div class="nav-actions">
+        <button
+          class="theme-toggle"
+          :aria-label="theme === 'light' ? '切换到暗色' : '切换到亮色'"
+          :title="theme === 'light' ? '切换到暗色' : '切换到亮色'"
+          @click="toggle()"
+        >
+          <svg v-if="theme === 'light'" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <svg v-else viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M2.5 12h2M19.5 12h2M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5" />
+          </svg>
+        </button>
+
         <button class="burger" :class="{ open: mobileOpen }" aria-label="菜单" @click="mobileOpen = !mobileOpen">
           <span></span><span></span><span></span>
         </button>
+        </div>
       </div>
     </header>
 
@@ -46,7 +63,9 @@ const navItems = [
   { to: '/blog', label: '博客' },
   { to: '/contact', label: '联系我' },
 ]
+const { theme, toggle, init } = useTheme()
 const mobileOpen = ref(false)
+onMounted(init)
 const logoFailed = ref(false)
 const baseURL = useRuntimeConfig().app.baseURL
 const logoSrc = computed(() => `${baseURL}logo.png`)
@@ -65,8 +84,9 @@ const year = new Date().getFullYear()
   top: 0;
   z-index: 50;
   backdrop-filter: blur(14px);
-  background: rgba(18, 16, 14, 0.78);
+  background: var(--nav-bg);
   border-bottom: 1px solid var(--line);
+  transition: background-color 0.25s ease;
 }
 
 .nav-inner {
@@ -127,13 +147,38 @@ const year = new Date().getFullYear()
 
 .menu-item:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-soft);
 }
 
 .menu-item.is-active {
   color: var(--accent-soft);
   background: var(--accent-dim);
   font-weight: 600;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  transition: color 0.18s, background 0.18s, border-color 0.18s, transform 0.18s;
+}
+
+.theme-toggle:hover {
+  color: var(--accent-soft);
+  background: var(--accent-dim);
+  border-color: var(--accent-dim);
+  transform: rotate(-12deg);
 }
 
 .burger {
@@ -199,7 +244,7 @@ const year = new Date().getFullYear()
     flex-direction: column;
     gap: 2px;
     padding: 10px 16px 16px;
-    background: rgba(22, 19, 16, 0.98);
+    background: var(--mobile-menu-bg);
     border-bottom: 1px solid var(--line);
     display: none;
   }
