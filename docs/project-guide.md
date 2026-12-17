@@ -33,6 +33,7 @@
 | `/blog` | `pages/blog.vue` | 测试数据 |
 | `/contact` | `pages/contact.vue` | 测试数据 |
 | `/tools/quote-card` | `pages/tools/quote-card.vue` | 已实现 |
+| `/tools/ai-prompt` | `pages/tools/ai-prompt.vue` | 已实现 |
 
 ## 工具清单维护
 
@@ -56,6 +57,17 @@
 5. **主题**：6 套（素纸/牛皮/深夜/樱粉/苔绿/海蓝），定义在 `themes`，含纸面/边框两种版式。
 
 **待优化**：移动端 Safari 剪贴板 `ClipboardItem` 支持差，已降级提示用户下载。
+
+## 摘抄图 AI 提示词工具
+
+**能力**：粘贴摘抄文字 → 实时生成可直接喂给 AI 生图模型的提示词，一键复制。
+
+- 输入：摘抄文字（必填，建议 ≤40 字）、作者/出处（选填）、背景风格（12 套，与 quote-card 主题对应）
+- 两种模式：
+  - `中文模型（推荐）`：即梦/通义万相/可灵，提示词写死「限字数、引号圈字、只准用引号内文字」
+  - `只画背景（零错字）`：Midjourney/Flux/DALL·E，只出英文背景描述 + `--ar 3:4`，文字后续用 quote-card 工具加
+- 纯前端生成字符串，无后端，`navigator.clipboard` 带 execCommand 降级
+- 提示词模板硬编码在 `prompt` computed 里
 
 ## 常用命令
 

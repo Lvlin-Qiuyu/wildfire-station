@@ -32,6 +32,16 @@ export const tools: Tool[] = [
     hot: true,
   },
 
+  {
+    id: 'ai-prompt',
+    name: '摘抄图 AI 提示词',
+    category: '内容创作',
+    desc: '贴一段文字，生成可直接喂给 AI 生图的提示词',
+    icon: '🤖',
+    to: '/tools/ai-prompt',
+    hot: true,
+  },
+
   // —— 规划中（占位，展示工具箱全貌）——
   { id: 'md-preview', name: 'Markdown 预览', category: '文本处理', desc: '实时渲染 Markdown，支持导出 HTML', icon: '📄', coming: true },
   { id: 'word-count', name: '字数统计', category: '文本处理', desc: '中英文精确计数，含阅读时长估算', icon: '🔡', coming: true },
