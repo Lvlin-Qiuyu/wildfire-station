@@ -34,6 +34,7 @@
 | `/contact` | `pages/contact.vue` | 测试数据 |
 | `/tools/quote-card` | `pages/tools/quote-card.vue` | 已实现 |
 | `/tools/ai-prompt` | `pages/tools/ai-prompt.vue` | 已实现 |
+| `/tools/qrcode` | `pages/tools/qrcode.vue` | 已实现 |
 
 ## 工具清单维护
 
@@ -68,6 +69,20 @@
   - `只画背景（零错字）`：Midjourney/Flux/DALL·E，只出英文背景描述 + `--ar 3:4`，文字后续用 quote-card 工具加
 - 纯前端生成字符串，无后端，`navigator.clipboard` 带 execCommand 降级
 - 提示词模板硬编码在 `prompt` computed 里
+
+## 二维码工具（`/tools/qrcode`）
+
+**两个 Tab**：生成二维码 / 二维码解码，全本地，无后端。
+
+- 依赖：`qrcode`（生成）+ `jsqr`（解码），都动态 `import()` 按需加载
+- 生成：内容实时渲染到 canvas（防抖 120ms），可调尺寸 220/320/512、容错 L/M/Q/H、前景/背景色（预设色点 + 取色器），可下载 PNG / 复制到剪贴板
+- 解码：
+  - 摄像头扫描（`getUserMedia` facingMode=environment，rAF 循环抽帧 + jsQR，识别后震动+停止）
+  - 上传图片 / 拖拽 / Ctrl+V 粘贴截图
+  - 大图先缩到 1200px 再解；`inversionAttempts: 'attemptBoth'` 兼容反色码
+  - 结果是 http(s) 链接时显示「🔗 打开链接」按钮
+- 默认 Tab 按设备：触屏（pointer: coarse）默认摄像头，桌面默认上传图片
+- ⚠️ 摄像头需要 HTTPS（GitHub Pages 满足）
 
 ## 常用命令
 
